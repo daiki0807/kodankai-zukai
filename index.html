@@ -1,0 +1,846 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>個人懇談会日程調整手順書</title>
+  <style>
+    :root {
+      --ink: #17202a;
+      --muted: #5d6d7e;
+      --line: #d8e0ea;
+      --blue: #2f6fbb;
+      --blue-soft: #e8f1fb;
+      --green: #2f8f6b;
+      --green-soft: #e8f6f0;
+      --amber: #b4751f;
+      --amber-soft: #fff3dc;
+      --rose: #b64b64;
+      --rose-soft: #fdebf0;
+      --violet: #6554b8;
+      --violet-soft: #efedff;
+      --shadow: 0 14px 36px rgba(31, 45, 61, 0.10);
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      color: var(--ink);
+      background: linear-gradient(180deg, #eef4fb 0%, #f8fafc 42%, #ffffff 100%);
+      font-family: -apple-system, BlinkMacSystemFont, "Hiragino Sans", "Yu Gothic", "YuGothic", "Meiryo", sans-serif;
+      line-height: 1.75;
+    }
+
+    .page {
+      width: min(1180px, calc(100% - 40px));
+      margin: 0 auto;
+      padding: 34px 0 56px;
+    }
+
+    .hero,
+    .section,
+    .notice,
+    .side-card {
+      background: rgba(255, 255, 255, 0.94);
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      box-shadow: var(--shadow);
+    }
+
+    .hero {
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 24px;
+      padding: 30px;
+      align-items: start;
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      color: var(--blue);
+      font-weight: 800;
+      font-size: 14px;
+      margin-bottom: 10px;
+    }
+
+    .eyebrow::before {
+      content: "";
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+      background: var(--blue);
+      box-shadow: 18px 0 0 var(--green), 36px 0 0 var(--amber);
+    }
+
+    h1,
+    h2,
+    h3 {
+      margin: 0;
+      letter-spacing: 0;
+    }
+
+    h1 {
+      font-size: clamp(30px, 4.2vw, 48px);
+      line-height: 1.18;
+    }
+
+    .lead {
+      margin: 18px 0 0;
+      color: var(--muted);
+      font-size: 17px;
+    }
+
+    .goal-box {
+      border-left: 6px solid var(--blue);
+      background: var(--blue-soft);
+      border-radius: 8px;
+      padding: 16px 18px;
+      margin-top: 24px;
+    }
+
+    .goal-box b {
+      display: block;
+      color: var(--blue);
+      font-size: 15px;
+      margin-bottom: 4px;
+    }
+
+    .side-card {
+      padding: 22px;
+      box-shadow: none;
+    }
+
+    .side-card h2 {
+      font-size: 21px;
+      margin-bottom: 12px;
+    }
+
+    .mini-list {
+      display: grid;
+      gap: 10px;
+      margin: 0;
+      padding: 0;
+      list-style: none;
+    }
+
+    .mini-list li {
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      background: #fff;
+      padding: 12px 14px;
+      font-weight: 700;
+    }
+
+    .mini-list small {
+      display: block;
+      color: var(--muted);
+      font-weight: 500;
+      margin-top: 2px;
+    }
+
+    .section {
+      margin-top: 24px;
+      padding: 28px;
+    }
+
+    .section-title {
+      display: flex;
+      justify-content: space-between;
+      gap: 20px;
+      align-items: end;
+      margin-bottom: 22px;
+    }
+
+    .section-title h2 {
+      font-size: 26px;
+    }
+
+    .section-title p {
+      margin: 0;
+      color: var(--muted);
+      max-width: 540px;
+      font-size: 14px;
+    }
+
+    .start-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 12px;
+    }
+
+    .start-card {
+      border: 1px solid var(--line);
+      background: #fff;
+      border-radius: 8px;
+      padding: 16px;
+      min-height: 132px;
+    }
+
+    .start-card strong {
+      display: block;
+      font-size: 17px;
+      margin-bottom: 6px;
+    }
+
+    .start-card span {
+      color: var(--muted);
+      font-size: 13px;
+    }
+
+    .timeline {
+      display: grid;
+      gap: 18px;
+    }
+
+    .step {
+      display: grid;
+      grid-template-columns: 96px 1fr;
+      gap: 18px;
+      align-items: start;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      background: #fff;
+      padding: 18px;
+      position: relative;
+    }
+
+    .step::after {
+      content: "";
+      position: absolute;
+      left: 65px;
+      top: 94px;
+      bottom: -20px;
+      border-left: 3px solid var(--line);
+    }
+
+    .step:last-child::after {
+      display: none;
+    }
+
+    .step-number {
+      width: 74px;
+      height: 74px;
+      border-radius: 50%;
+      display: grid;
+      place-items: center;
+      color: #fff;
+      background: var(--blue);
+      font-size: 24px;
+      font-weight: 900;
+    }
+
+    .step:nth-child(2) .step-number {
+      background: var(--green);
+    }
+
+    .step:nth-child(3) .step-number {
+      background: var(--amber);
+    }
+
+    .step:nth-child(4) .step-number {
+      background: var(--violet);
+    }
+
+    .step:nth-child(5) .step-number {
+      background: var(--rose);
+    }
+
+    .step h3 {
+      font-size: 22px;
+      margin-bottom: 8px;
+    }
+
+    .step-lead {
+      margin: 0 0 14px;
+      color: var(--muted);
+    }
+
+    .action-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
+
+    .action-box {
+      border-radius: 8px;
+      padding: 14px;
+      border: 1px solid var(--line);
+      background: #fbfdff;
+    }
+
+    .action-box h4 {
+      margin: 0 0 8px;
+      font-size: 15px;
+    }
+
+    .check-list {
+      margin: 0;
+      padding: 0;
+      list-style: none;
+    }
+
+    .check-list li {
+      position: relative;
+      padding-left: 26px;
+      color: var(--muted);
+      font-size: 14px;
+      margin-top: 7px;
+    }
+
+    .check-list li::before {
+      content: "□";
+      position: absolute;
+      left: 0;
+      top: 0;
+      color: var(--blue);
+      font-weight: 900;
+    }
+
+    .point {
+      border-left: 5px solid var(--amber);
+      background: var(--amber-soft);
+      border-radius: 8px;
+      padding: 12px 14px;
+      margin-top: 12px;
+      color: #5a3b12;
+      font-size: 14px;
+    }
+
+    .flow-line {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 10px;
+    }
+
+    .flow-line div {
+      min-height: 88px;
+      border: 1px solid var(--line);
+      background: #fff;
+      border-radius: 8px;
+      padding: 14px;
+      text-align: center;
+      position: relative;
+    }
+
+    .flow-line div::after {
+      content: "→";
+      position: absolute;
+      right: -16px;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 24px;
+      height: 24px;
+      display: grid;
+      place-items: center;
+      color: #fff;
+      background: var(--blue);
+      border-radius: 50%;
+      font-weight: 900;
+      z-index: 1;
+    }
+
+    .flow-line div:last-child::after {
+      display: none;
+    }
+
+    .flow-line b {
+      display: block;
+      font-size: 15px;
+      margin-bottom: 3px;
+    }
+
+    .flow-line span {
+      color: var(--muted);
+      font-size: 12px;
+    }
+
+    .table-wrap {
+      overflow-x: auto;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      background: #fff;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      min-width: 780px;
+    }
+
+    th,
+    td {
+      border-left: 1px solid var(--line);
+      border-top: 1px solid var(--line);
+      padding: 12px;
+      text-align: left;
+      vertical-align: top;
+      font-size: 14px;
+    }
+
+    th:first-child,
+    td:first-child {
+      border-left: 0;
+    }
+
+    tr:first-child th {
+      border-top: 0;
+    }
+
+    th {
+      background: var(--blue);
+      color: #fff;
+      font-weight: 800;
+    }
+
+    .trouble-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 14px;
+    }
+
+    .trouble {
+      border: 1px solid var(--line);
+      background: #fff;
+      border-radius: 8px;
+      padding: 16px;
+      min-height: 170px;
+    }
+
+    .trouble strong {
+      display: block;
+      color: var(--rose);
+      font-size: 17px;
+      margin-bottom: 8px;
+    }
+
+    .trouble p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 13px;
+    }
+
+    .notice {
+      margin-top: 24px;
+      padding: 18px 22px;
+      border-left: 6px solid var(--green);
+      background: var(--green-soft);
+      box-shadow: none;
+    }
+
+    .notice b {
+      display: block;
+      color: var(--green);
+      margin-bottom: 4px;
+    }
+
+    .footer-note {
+      margin-top: 24px;
+      color: var(--muted);
+      text-align: center;
+      font-size: 13px;
+    }
+
+    @media (max-width: 980px) {
+      .hero,
+      .action-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .start-grid,
+      .flow-line,
+      .trouble-grid {
+        grid-template-columns: 1fr 1fr;
+      }
+
+      .flow-line div::after {
+        display: none;
+      }
+    }
+
+    @media (max-width: 640px) {
+      .page {
+        width: min(100% - 24px, 1180px);
+        padding-top: 18px;
+      }
+
+      .hero,
+      .section {
+        padding: 18px;
+      }
+
+      .section-title {
+        display: block;
+      }
+
+      .section-title p {
+        margin-top: 8px;
+      }
+
+      .start-grid,
+      .flow-line,
+      .trouble-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .step {
+        grid-template-columns: 1fr;
+      }
+
+      .step::after {
+        display: none;
+      }
+    }
+
+    @media print {
+      body {
+        background: #fff;
+      }
+
+      .page {
+        width: 100%;
+        padding: 0;
+      }
+
+      .hero,
+      .section,
+      .notice {
+        box-shadow: none;
+        break-inside: avoid;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="page">
+    <section class="hero">
+      <div>
+        <h1>個人懇談会日程調整手順書</h1>
+        <p class="lead">
+          はじめて担当する先生でも迷わないように、ICT担当が行う準備作業と、担任が行う日程調整・通知作業を分けてまとめた手順書です。
+        </p>
+        <div class="goal-box">
+          <b>この手順書のゴール</b>
+          保護者の希望をもとに、各家庭へ「懇談の日にち・時間」を間違いなく知らせられる状態にすることです。
+        </div>
+      </div>
+
+      <aside class="side-card">
+        <h2>最初に知っておくこと</h2>
+        <ul class="mini-list">
+          <li>実施日<small>現在の日程は仮入力です。実際の実施日に合わせて毎回変更します。</small></li>
+          <li>回答期限<small>現在の期限は仮入力です。実際の締切日に合わせて毎回変更します。</small></li>
+          <li>回答方法<small>Microsoft Formsで保護者が回答</small></li>
+          <li>担任の作業<small>実質的にはStep 4以降を担当します。</small></li>
+        </ul>
+      </aside>
+    </section>
+
+    <section class="section">
+      <div class="section-title">
+        <h2>作業の全体像</h2>
+        <p>まずは細かい操作よりも、「何をどの順番で進めるか」をつかみます。</p>
+      </div>
+
+      <div class="flow-line">
+        <div><b>1. 確認</b><span>使うファイルと日程を確認する</span></div>
+        <div><b>2. 取出</b><span>ICT担当がForms回答をExcel化する</span></div>
+        <div><b>3. 整理</b><span>今年度はICT担当が学年・組で整理する</span></div>
+        <div><b>4. 調整</b><span>担任が日時を調整する</span></div>
+        <div><b>5. 通知</b><span>担任が保護者へ知らせる</span></div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="section-title">
+        <h2>準備するもの</h2>
+        <p>今回使う固定ファイルは3つです。加えて、ICT担当者がFormsから取り出す回答Excelを使います。</p>
+      </div>
+
+      <div class="start-grid">
+        <div class="start-card">
+          <strong>学年振り分け</strong>
+          <span>使うファイル：<b>学年振り分け.xlsm</b><br>Forms回答を、学年・組ごとに整理するためのファイルです。</span>
+        </div>
+        <div class="start-card">
+          <strong>個人懇談日程調整</strong>
+          <span>通級担当が使うファイル：<b>懇談会日程調整ver3(最新) (通級).xlsm</b><br>通級担当の先生はこちらを使って日程を確認・調整します。</span>
+        </div>
+        <div class="start-card">
+          <strong>通知と修正版</strong>
+          <span>普通学級の担任が使うファイル：<b>懇談会日程調整ver3(修正版）.xlsm</b><br>普通学級の担任はこちらを使って日程調整と通知を行います。</span>
+        </div>
+        <div class="start-card">
+          <strong>Forms回答Excel</strong>
+          <span>ICT担当がFormsからダウンロードする回答データです。説明上は <b>Forms回答_個人懇談会希望調査.xlsx</b> と表記します。</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="section-title">
+        <h2>実際の手順</h2>
+        <p>この順番で進めれば、はじめてでも大きな流れを外さずに作業できます。</p>
+      </div>
+
+      <div class="timeline">
+        <article class="step">
+          <div class="step-number">1</div>
+          <div>
+            <h3>使うファイルと日程を確認する</h3>
+            <p class="step-lead">最初に、今回使う3つのファイルと、実施日・回答期限が今年度の内容になっているかを確認します。</p>
+            <div class="action-grid">
+              <div class="action-box">
+                <h4>やること</h4>
+                <ul class="check-list">
+                  <li>「学年振り分け.xlsm」を確認する</li>
+                  <li>「懇談会日程調整ver3(最新) (通級).xlsm」を確認する</li>
+                  <li>「懇談会日程調整ver3(修正版）.xlsm」を確認する</li>
+                  <li>それぞれのExcelファイル内にある「操作手順」を確認する</li>
+                  <li>通級担当は「懇談会日程調整ver3(最新) (通級).xlsm」を使う</li>
+                  <li>普通学級の担任は「懇談会日程調整ver3(修正版）.xlsm」を使う</li>
+                  <li>実施日と回答期限を、その都度の内容に編集する</li>
+                </ul>
+              </div>
+              <div class="action-box">
+                <h4>特に大事なこと</h4>
+                <ul class="check-list">
+                  <li>画面上の日程は仮入力なので、その年の実施日に合わせる</li>
+                  <li>回答期限も仮入力なので、その年の締切日に合わせる</li>
+                  <li>通級担当用と普通学級担任用で、使う日程調整ファイルを間違えない</li>
+                  <li>この手順では、上の3つ以外の固定ファイルは使わない</li>
+                </ul>
+              </div>
+            </div>
+            <div class="point">現在入っている実施日・回答期限は、実際の運用では毎回変更してください。</div>
+          </div>
+        </article>
+
+        <article class="step">
+          <div class="step-number">2</div>
+          <div>
+            <h3>ICT担当がForms回答をExcelで取り出す</h3>
+            <p class="step-lead">Microsoft Formsから回答一覧をExcel形式でダウンロードする作業は、ICT担当者が行います。</p>
+            <div class="action-grid">
+              <div class="action-box">
+                <h4>やること</h4>
+                <ul class="check-list">
+                  <li>ICT担当者がFormsを開く</li>
+                  <li>回答タブを開く</li>
+                  <li>Excelで開く、またはExcelファイルをダウンロードする</li>
+                  <li>回答一覧を <b>Forms回答_個人懇談会希望調査.xlsx</b> など、Formsからの回答だと分かる名前で保存する</li>
+                </ul>
+              </div>
+              <div class="action-box">
+                <h4>見るところ</h4>
+                <ul class="check-list">
+                  <li>児童名が入っているか</li>
+                  <li>学年と組が入っているか</li>
+                  <li>希望日や希望時間が入っているか</li>
+                  <li>兄弟姉妹の学年組が入っているか</li>
+                </ul>
+              </div>
+            </div>
+            <div class="point">この工程は担任ではなくICT担当者の作業です。担任は、整理後のデータを使ってStep 4から作業します。</div>
+          </div>
+        </article>
+
+        <article class="step">
+          <div class="step-number">3</div>
+          <div>
+            <h3>ICT担当が学年・組ごとに振り分ける</h3>
+            <p class="step-lead">今年度は特例として、ICT担当者が「学年振り分け.xlsm」を使って回答を整理します。今後は、担任自身でデータの学年・組にフィルターをかけて取得する形になるかもしれません。</p>
+            <div class="action-grid">
+              <div class="action-box">
+                <h4>やること</h4>
+                <ul class="check-list">
+                  <li>ICT担当者が「学年振り分け.xlsm」を開く</li>
+                  <li>Excel内の「操作手順」を確認する</li>
+                  <li>「Forms回答_個人懇談会希望調査.xlsx」の回答データを「兄弟調整」シートに入れる</li>
+                  <li>振り分け用のマクロを実行する</li>
+                  <li>学年・組ごとのシートができたか確認する</li>
+                </ul>
+              </div>
+              <div class="action-box">
+                <h4>自動でされること</h4>
+                <ul class="check-list">
+                  <li>学年と組を見て、該当クラスのシートを作る</li>
+                  <li>同じ児童が複数回回答している場合は新しい回答を残す</li>
+                  <li>列幅や見出しを見やすく整える</li>
+                </ul>
+              </div>
+            </div>
+            <div class="point">今年度はICT担当者が整理します。今後は、各担任が自分で学年・組のフィルターをかけて必要なデータを取得する可能性があります。</div>
+          </div>
+        </article>
+
+        <article class="step">
+          <div class="step-number">4</div>
+          <div>
+            <h3>担任が懇談の日時を決める</h3>
+            <p class="step-lead">ここからが担任の主な作業です。Teamsの「共有済み」タブから「⭐︎懇談会」フォルダを開き、日程調整ファイルを個人のパソコンにダウンロードして作業します。確定した児童名は、クラウド上の「タイムテーブル.xlsx」に直接貼り付けます。</p>
+            <div class="action-grid">
+              <div class="action-box">
+                <h4>やること</h4>
+                <ul class="check-list">
+                  <li>Teamsの「天王寺小学校教職員クラス」を開く</li>
+                  <li>UFOアイコンのチームにある「一般」チャネルを開く</li>
+                  <li>「共有済み」タブから「⭐︎懇談会」フォルダを開く</li>
+                  <li>普通学級担任は修正版、通級担当は通級版の日程調整ファイルをダウンロードする</li>
+                  <li>ダウンロードした日程調整Excel内の「操作手順」シートを確認する</li>
+                  <li>個人のパソコンで日程調整ファイルに入力して作業する</li>
+                  <li>「学年振り分け.xlsm」は、自分の学年・組の児童データを見るために使う</li>
+                  <li>Teamsのクラウド上にある「タイムテーブル.xlsx」を直接開く</li>
+                  <li>自分の学年・組のシートを開き、確定した児童名だけを貼り付ける</li>
+                </ul>
+              </div>
+              <div class="action-box">
+                <h4>ファイルの使い分けと兄弟調整</h4>
+                <ul class="check-list">
+                  <li>「懇談会日程調整ver3(最新) (通級).xlsm」は「⭐︎懇談会」フォルダ内にある</li>
+                  <li>「懇談会日程調整ver3(修正版）.xlsm」も「⭐︎懇談会」フォルダ内にある</li>
+                  <li>通級担当は通級用、普通学級担任は修正版をダウンロードして使う</li>
+                  <li>兄弟姉妹の学年・組を確認する</li>
+                  <li>クラウド上の「タイムテーブル.xlsx」を相互参照する</li>
+                  <li>自分でタイムテーブルを見て、空いているところに入れる</li>
+                  <li>他クラスや通級の予定と重ならないようにする</li>
+                </ul>
+              </div>
+            </div>
+            <div class="point">作業の流れは、1. 共有済みタブの「⭐︎懇談会」から日程調整ファイルをダウンロード、2. 個人のパソコンで入力、3. Teams上の「タイムテーブル.xlsx」を直接開いて児童名だけを貼り付け、です。</div>
+          </div>
+        </article>
+
+        <article class="step">
+          <div class="step-number">5</div>
+          <div>
+            <h3>決定した日時を保護者へ知らせる</h3>
+            <p class="step-lead">全クラスの日程が決まったら、担任が保護者へ確定した懇談日時を通知します。通知方法は2パターンあります。</p>
+            <div class="action-grid">
+              <div class="action-box">
+                <h4>やること</h4>
+                <ul class="check-list">
+                  <li>児童名と日時が合っているか確認する</li>
+                  <li>兄弟姉妹がいる家庭は全員分の時間を確認する</li>
+                  <li>方法1：6月の職員会議にある「教務」フォルダから周知文をダウンロードし、自分で編集・印刷して日時を記入して周知する</li>
+                  <li>方法2：「懇談会日程調整ver3(修正版）.xlsm」または通級版のボタンを使い、操作手順どおりにマクロで通知用の内容を作成する</li>
+                  <li>配布前にもう一度、日付と曜日を見る</li>
+                </ul>
+              </div>
+              <div class="action-box">
+                <h4>最後の確認</h4>
+                <ul class="check-list">
+                  <li>その年の実施日以外が入っていないか</li>
+                  <li>同じ時間に同じ担任の予定が重なっていないか</li>
+                  <li>備考欄の内容を見落としていないか</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="section-title">
+        <h2>日程調整ファイルの見方</h2>
+        <p>担任は「共有済み」タブから「⭐︎懇談会」フォルダを開き、個人のパソコンで日程調整をしたあと、Teams上の「タイムテーブル.xlsx」を直接編集します。</p>
+      </div>
+
+      <div class="table-wrap">
+        <table>
+          <tr>
+            <th>見る項目</th>
+            <th>意味</th>
+            <th>日程調整での使い方</th>
+          </tr>
+          <tr>
+            <td>⭐︎懇談会フォルダ</td>
+            <td>Teamsの「天王寺小学校教職員クラス」→「一般」→「共有済み」タブにある作業フォルダ</td>
+            <td>学年振り分け、通級用、修正版、タイムテーブルをこのフォルダから確認します。</td>
+          </tr>
+          <tr>
+            <td>個人PCで作業するファイル</td>
+            <td>学年振り分け.xlsm / 懇談会日程調整ver3(最新) (通級).xlsm / 懇談会日程調整ver3(修正版）.xlsm</td>
+            <td>日程調整ファイルを個人のパソコンにダウンロードして入力します。学年振り分けは、自分の学年・組のシートを開いて児童データを見るために使います。</td>
+          </tr>
+          <tr>
+            <td>通級担当</td>
+            <td>懇談会日程調整ver3(最新) (通級).xlsm</td>
+            <td>「⭐︎懇談会」フォルダからダウンロードして、通級担当の先生が使用します。</td>
+          </tr>
+          <tr>
+            <td>普通学級担任</td>
+            <td>懇談会日程調整ver3(修正版）.xlsm</td>
+            <td>「⭐︎懇談会」フォルダからダウンロードして、普通学級の担任が使用します。</td>
+          </tr>
+          <tr>
+            <td>タイムテーブル.xlsx</td>
+            <td>Teamsのクラウド上で直接編集するExcelファイル</td>
+            <td>自分の学年・組のシートを開き、確定した児童名だけを貼り付けます。他クラスや通級と相互参照しながら調整します。</td>
+          </tr>
+          <tr>
+            <td>操作手順</td>
+            <td>日程調整の修正版・通級版に含まれている説明シート</td>
+            <td>ボタンやマクロの使い方は、Excel内の「操作手順」シートを見ながら進めます。</td>
+          </tr>
+        </table>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="section-title">
+        <h2>困ったとき</h2>
+        <p>よく起こりそうなつまずきと、最初に確認する場所です。</p>
+      </div>
+
+      <div class="trouble-grid">
+        <div class="trouble">
+          <strong>クラス別シートができない</strong>
+          <p>この作業はICT担当者が確認します。「学年振り分け.xlsm」を開き、元データのシート名が「兄弟調整」になっているか、学年と組の列が空欄になっていないか確認します。</p>
+        </div>
+        <div class="trouble">
+          <strong>同じ児童が複数いる</strong>
+          <p>ICT担当者が「Forms回答_個人懇談会希望調査.xlsx」や「学年振り分け.xlsm」で確認します。同じ児童が再回答している場合、Idが大きいものが新しい回答です。</p>
+        </div>
+        <div class="trouble">
+          <strong>兄弟の時間が重なりそう</strong>
+          <p>Teamsの「天王寺小学校教職員クラス」→「一般」→「共有済み」タブ→「⭐︎懇談会」フォルダ内にある「タイムテーブル.xlsx」を見比べて、空いているところに入れます。</p>
+        </div>
+        <div class="trouble">
+          <strong>希望時間に入らない</strong>
+          <p>終日可能日や備考欄を見て、近い時間に入れられないか確認します。難しい場合は個別確認します。</p>
+        </div>
+        <div class="trouble">
+          <strong>日付や曜日が不安</strong>
+          <p>画面上の日程は仮入力です。その都度、実際の実施日・曜日に直してから通知前に必ず見直します。</p>
+        </div>
+        <div class="trouble">
+          <strong>どこまで自動なのか分からない</strong>
+          <p>「学年振り分け.xlsm」による整理は今年度はICT担当者が行います。担任はStep 4以降で日程調整ファイルをダウンロードし、個人のパソコンで入力してからTeams上の「タイムテーブル.xlsx」へ児童名だけ貼り付けます。</p>
+        </div>
+        <div class="trouble">
+          <strong>貼り付ける場所を間違えた</strong>
+          <p>自分で元に戻せる場合は戻します。難しい場合はICT担当に伝えます。</p>
+        </div>
+        <div class="trouble">
+          <strong>通知用の内容を作りたい</strong>
+          <p>修正版または通級版のExcel内にある「操作手順」を見ます。通知作成用のボタンがあり、手順どおりに進めるとマクロで作成できます。</p>
+        </div>
+        <div class="trouble">
+          <strong>職員会議の周知文を使いたい</strong>
+          <p>6月の職員会議の「教務」フォルダから周知文をダウンロードし、自分で編集して使います。</p>
+        </div>
+      </div>
+    </section>
+
+    <p class="footer-note">
+      この手順書は、今回使用する3つのファイルとICT担当・担任の役割分担をもとに作成しています。
+    </p>
+  </main>
+</body>
+</html>
